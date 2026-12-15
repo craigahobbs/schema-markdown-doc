@@ -2,6 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/schema-markdown-doc)](https://www.npmjs.com/package/schema-markdown-doc)
 [![GitHub](https://img.shields.io/github/license/craigahobbs/schema-markdown-doc)](https://github.com/craigahobbs/schema-markdown-doc/blob/main/LICENSE)
+[![Responsible Maintenance](https://craigahobbs.github.io/responsible-maintenance/badge.svg)](https://craigahobbs.github.io/responsible-maintenance/)
 
 The schema-markdown-doc package generates documentation for
 [Schema Markdown](https://github.com/craigahobbs/schema-markdown-js)
@@ -81,8 +82,3 @@ You can also override the resource URL by adding the "var.vURL" hash parameter (
 ## Development
 
 This package is developed using [javascript-build](https://github.com/craigahobbs/javascript-build#readme).
-It was started using [javascript-template](https://github.com/craigahobbs/javascript-template#readme) as follows:
-
-~~~
-template-specialize javascript-template/template/ schema-markdown-doc/ -k package schema-markdown-doc -k name 'Craig A. Hobbs' -k email 'craigahobbs@gmail.com' -k github 'craigahobbs' -k noapp 1
-~~~

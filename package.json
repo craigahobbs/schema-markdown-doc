@@ -22,7 +22,7 @@
         "test": "node --test test/"
     },
     "dependencies": {
-        "markdown-model": "~2.2"
+        "markdown-model": "~2.4"
     },
     "devDependencies": {
         "bare-script": "~5.3",

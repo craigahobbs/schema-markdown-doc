@@ -221,54 +221,25 @@ test('schemaMarkdownDoc, markdownElements options', () => {
         }
     };
     validateTypeModel(types);
-    const options = {
-        'markdownOptions': {
-            /* c8 ignore next 3 */
-            'copyFn': () => {
-                // Do nothing
-            }
-        }
-    };
+    const options = {'markdownOptions': {'copyLinks': true}};
     const elements = validateElements(schemaMarkdownDoc(types, 'MyStruct', options));
-
-    // Remove the copy callbacks
-    const copyElem1 = elements[0][2][1][0].elem;
-    const copyElem2 = elements[0][3].elem[1][0].elem[3].elem[1][0].elem;
-    assert.equal(typeof(copyElem1.callback), 'function');
-    assert.equal(typeof(copyElem2.callback), 'function');
-    delete copyElem1.callback;
-    delete copyElem2.callback;
-
     assert.deepEqual(
         elements,
         [
             [
-                {
-                    'html': 'h1',
-                    'attr': {'id': 'type_MyStruct'},
-                    'elem': {'text': 'struct MyStruct'}
-                },
+                {'html': 'h1', 'attr': {'id': 'type_MyStruct'}, 'elem': {'text': 'struct MyStruct'}},
                 null,
                 [
-                    {'html': 'p','elem': [{'text': 'This is my struct'}]},
-                    [
-                        {
-                            'html': 'p',
-                            'attr': {'style': 'cursor: pointer; font-size: 0.85em; text-align: right; user-select: none;'},
-                            'elem': {'html': 'a','elem': {'text': 'Copy'}}
-                        },
-                        {
-                            'html': 'pre',
-                            'attr': {'style': 'margin-top: 0.25em'},
-                            'elem': {
+                    {'html': 'p', 'elem': [{'text': 'This is my struct'}]},
+                    {
+                        'html': 'pre',
+                        'attr': {'id': '__markdown_copy_2', 'style': 'display: flex;'},
+                        'elem': [
+                            {
                                 'html': 'code',
+                                'attr': {'style': 'flex: 1; min-width: 0; overflow-x: auto;'},
                                 'elem': [
-                                    {
-                                        'html': 'span',
-                                        'attr': {'style': 'color: var(--markdown-model-color-highlight-builtin);'},
-                                        'elem': {'text': 'markdownPrint'}
-                                    },
-                                    {'text': '('},
+                                    {'text': 'markdownPrint('},
                                     {
                                         'html': 'span',
                                         'attr': {'style': 'color: var(--markdown-model-color-highlight-string);'},
@@ -276,9 +247,29 @@ test('schemaMarkdownDoc, markdownElements options', () => {
                                     },
                                     {'text': ')\n'}
                                 ]
+                            },
+                            {
+                                'svg': 'svg',
+                                'attr': {
+                                    'class': 'markdown-model-no-print',
+                                    'width': '20',
+                                    'height': '20',
+                                    'viewBox': '0 0 24 24',
+                                    'style': 'align-self: flex-start; flex-shrink: 0; cursor: pointer; user-select: none;',
+                                    'onclick': 'window.navigator.clipboard.writeText(' +
+                                        'document.getElementById(\'__markdown_copy_2\').innerText);'
+                                },
+                                'elem': {
+                                    'svg': 'path',
+                                    'attr': {
+                                        'fill': 'var(--markdown-model-color-border)',
+                                        'd': 'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 ' +
+                                            '2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'
+                                    }
+                                }
                             }
-                        }
-                    ]
+                        ]
+                    }
                 ],
                 {
                     'html': 'table',
@@ -286,53 +277,65 @@ test('schemaMarkdownDoc, markdownElements options', () => {
                         {
                             'html': 'tr',
                             'elem': [
-                                {'html': 'th','elem': {'text': 'Name'}},
-                                {'html': 'th','elem': {'text': 'Type'}},
+                                {'html': 'th', 'elem': {'text': 'Name'}},
+                                {'html': 'th', 'elem': {'text': 'Type'}},
                                 null,
-                                {'html': 'th','elem': {'text': 'Description'}}
+                                {'html': 'th', 'elem': {'text': 'Description'}}
                             ]
                         },
                         [
                             {
                                 'html': 'tr',
                                 'elem': [
-                                    {'html': 'td','elem': {'text': 'a'}},
-                                    {'html': 'td','elem': {'text': 'int'}},
+                                    {'html': 'td', 'elem': {'text': 'a'}},
+                                    {'html': 'td', 'elem': {'text': 'int'}},
                                     null,
                                     {
                                         'html': 'td',
                                         'elem': [
-                                            {'html': 'p','elem': [{'text': 'The "a" member'}]},
-                                            [
-                                                {
-                                                    'html': 'p',
-                                                    'attr': {
-                                                        'style': 'cursor: pointer; font-size: 0.85em; text-align: right; user-select: none;'
-                                                    },
-                                                    'elem': {'html': 'a','elem': {'text': 'Copy'}}
-                                                },
-                                                {
-                                                    'html': 'pre',
-                                                    'attr': {'style': 'margin-top: 0.25em'},
-                                                    'elem': {
+                                            {'html': 'p', 'elem': [{'text': 'The "a" member'}]},
+                                            {
+                                                'html': 'pre',
+                                                'attr': {'id': '__markdown_copy_1', 'style': 'display: flex;'},
+                                                'elem': [
+                                                    {
                                                         'html': 'code',
+                                                        'attr': {'style': 'flex: 1; min-width: 0; overflow-x: auto;'},
                                                         'elem': [
+                                                            {'text': 'markdownPrint('},
                                                             {
                                                                 'html': 'span',
-                                                                'attr': {'style': 'color: var(--markdown-model-color-highlight-builtin);'},
-                                                                'elem': {'text': 'markdownPrint'}
-                                                            },
-                                                            {'text': '('},
-                                                            {
-                                                                'html': 'span',
-                                                                'attr': {'style': 'color: var(--markdown-model-color-highlight-string);'},
+                                                                'attr': {
+                                                                    'style': 'color: var(--markdown-model-color-highlight-string);'
+                                                                },
                                                                 'elem': {'text': '"Goodbye"'}
                                                             },
                                                             {'text': ')\n'}
                                                         ]
+                                                    },
+                                                    {
+                                                        'svg': 'svg',
+                                                        'attr': {
+                                                            'class': 'markdown-model-no-print',
+                                                            'width': '20',
+                                                            'height': '20',
+                                                            'viewBox': '0 0 24 24',
+                                                            'style': 'align-self: flex-start; flex-shrink: 0; cursor: pointer; ' +
+                                                                'user-select: none;',
+                                                            'onclick': 'window.navigator.clipboard.writeText(' +
+                                                                'document.getElementById(\'__markdown_copy_1\').innerText);'
+                                                        },
+                                                        'elem': {
+                                                            'svg': 'path',
+                                                            'attr': {
+                                                                'fill': 'var(--markdown-model-color-border)',
+                                                                'd': 'M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 ' +
+                                                                    '1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z'
+                                                            }
+                                                        }
                                                     }
-                                                }
-                                            ]
+                                                ]
+                                            }
                                         ]
                                     }
                                 ]
@@ -1622,17 +1625,14 @@ test('schemaMarkdownDoc, action', () => {
                     null,
                     [
                         {'html': 'p', 'elem': [{'text': 'If an application error occurs, the response is of the form:'}]},
-                        [
-                            null,
-                            {
-                                'html': 'pre',
-                                'attr': null,
-                                'elem': {
-                                    'html': 'code',
-                                    'elem': {'text': '{\n    "error": "<code>",\n    "message": "<message>"\n}\n'}
-                                }
+                        {
+                            'html': 'pre',
+                            'attr': null,
+                            'elem': {
+                                'html': 'code',
+                                'elem': {'text': '{\n    "error": "<code>",\n    "message": "<message>"\n}\n'}
                             }
-                        ],
+                        },
                         {'html': 'p', 'elem': [{'text': '"message" is optional. "<code>" is one of the following values:'}]}
                     ],
                     {
@@ -1682,17 +1682,14 @@ function emptyActionErrorElements(params = 'name=MyAction') {
         null,
         [
             {'html': 'p', 'elem': [{'text': 'If an application error occurs, the response is of the form:'}]},
-            [
-                null,
-                {
-                    'html': 'pre',
-                    'attr': null,
-                    'elem': {
-                        'html': 'code',
-                        'elem': {'text': '{\n    "error": "<code>",\n    "message": "<message>"\n}\n'}
-                    }
+            {
+                'html': 'pre',
+                'attr': null,
+                'elem': {
+                    'html': 'code',
+                    'elem': {'text': '{\n    "error": "<code>",\n    "message": "<message>"\n}\n'}
                 }
-            ],
+            },
             {'html': 'p', 'elem': [{'text': '"message" is optional. "<code>" is one of the following values:'}]}
         ],
         {
@@ -2011,17 +2008,14 @@ test('schemaMarkdownDoc, action unexpected value defined', () => {
                     null,
                     [
                         {'html': 'p', 'elem': [{'text': 'If an application error occurs, the response is of the form:'}]},
-                        [
-                            null,
-                            {
-                                'html': 'pre',
-                                'attr': null,
-                                'elem': {
-                                    'html': 'code',
-                                    'elem': {'text': '{\n    "error": "<code>",\n    "message": "<message>"\n}\n'}
-                                }
+                        {
+                            'html': 'pre',
+                            'attr': null,
+                            'elem': {
+                                'html': 'code',
+                                'elem': {'text': '{\n    "error": "<code>",\n    "message": "<message>"\n}\n'}
                             }
-                        ],
+                        },
                         {'html': 'p', 'elem': [{'text': '"message" is optional. "<code>" is one of the following values:'}]}
                     ],
                     {
