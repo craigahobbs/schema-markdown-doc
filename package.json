@@ -25,12 +25,10 @@
         "markdown-model": "~2.2"
     },
     "devDependencies": {
-        "@eslint/js": "~10.0",
         "bare-script": "~5.3",
         "c8": "~12.0",
         "element-model": "~1.2",
-        "eslint": "~10.14",
-        "globals": "~17.14",
-        "jsdoc": "~4.0"
+        "jsdoc": "~4.0",
+        "simple-esm-lint": "^0.9.0"
     }
 }
