@@ -1,5 +1,45 @@
 # Changelog
 
+## 2.1.1 (2026-12-15)
+
+- [79dc492](https://github.com/craigahobbs/schema-markdown-doc/commit/79dc492) - lint with simple-lint - the makefile stub no longer downloads eslint.config.js, and the eslint dev dependencies are replaced with simple-esm-lint
+
+- [34d067b](https://github.com/craigahobbs/schema-markdown-doc/commit/34d067b) - bare-script 5.3 \(devDependency\)
+
+- [7954f42](https://github.com/craigahobbs/schema-markdown-doc/commit/7954f42) - bare-script 5.2 \(devDependency\)
+
+- [cd4425e](https://github.com/craigahobbs/schema-markdown-doc/commit/cd4425e) - lint test runners with bare -s
+
+- [1d32381](https://github.com/craigahobbs/schema-markdown-doc/commit/1d32381) - bare-script 5.1
+
+- [77f03b7](https://github.com/craigahobbs/schema-markdown-doc/commit/77f03b7) - cleanup barescript includes
+
+- [d0b0dd9](https://github.com/craigahobbs/schema-markdown-doc/commit/d0b0dd9) - update markdown-up html stubs
+
+- [cead6d1](https://github.com/craigahobbs/schema-markdown-doc/commit/cead6d1) - cleanup markdown-up stubs
+
+- [1eaf32e](https://github.com/craigahobbs/schema-markdown-doc/commit/1eaf32e) - fix app test
+
+- [eb6309f](https://github.com/craigahobbs/schema-markdown-doc/commit/eb6309f) - fix doc app
+
+- [5b95917](https://github.com/craigahobbs/schema-markdown-doc/commit/5b95917) - updates for bare-script 3.8
+
+- [1300dbf](https://github.com/craigahobbs/schema-markdown-doc/commit/1300dbf) - cleanup
+
+- [13dc795](https://github.com/craigahobbs/schema-markdown-doc/commit/13dc795) - bare-script 3.8 \(development dependency\)
+
+- [50a8f40](https://github.com/craigahobbs/schema-markdown-doc/commit/50a8f40) - update unittest.bare test variable
+
+- [c0cf109](https://github.com/craigahobbs/schema-markdown-doc/commit/c0cf109) - use barescript object syntax
+
+- [671ea31](https://github.com/craigahobbs/schema-markdown-doc/commit/671ea31) - bare-script 3.7
+
+- [0226676](https://github.com/craigahobbs/schema-markdown-doc/commit/0226676) - enable doc app coverage
+
+- [75a9008](https://github.com/craigahobbs/schema-markdown-doc/commit/75a9008) - bare-script 3.6
+
+- [77a536b](https://github.com/craigahobbs/schema-markdown-doc/commit/77a536b) - bare-script 3.5
+
 ## 2.1.0 (2025-09-16)
 
 - [163d970](https://github.com/craigahobbs/schema-markdown-doc/commit/163d970) - element-model 1.2
